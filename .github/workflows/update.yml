@@ -14,11 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@v16
-        with:
-          # nix-update passes the flake's store path to nixpkgs' nix-instantiate,
-          # which fails when lazy trees leave that path unmaterialized.
-          extra-conf: lazy-trees = false
+      # Upstream Nix, not Determinate Nix: nix-update hands the flake's store
+      # path to nixpkgs' nix-build, which can't open it under lazy trees.
+      - uses: cachix/install-nix-action@v31
       - name: Bump version
         id: bump
         run: |
