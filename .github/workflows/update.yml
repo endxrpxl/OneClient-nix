@@ -15,6 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          # nix-update passes the flake's store path to nixpkgs' nix-instantiate,
+          # which fails when lazy trees leave that path unmaterialized.
+          extra-conf: lazy-trees = false
       - name: Bump version
         id: bump
         run: |
