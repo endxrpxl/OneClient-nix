@@ -107,16 +107,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oneclient";
-  version = "2.14.1";
+  version = "2.15.0";
 
   src = fetchFromGitHub {
     owner = "Polyfrost";
     repo = "OneLauncher";
     tag = "oneclient-${finalAttrs.version}";
-    hash = "sha256-ATrYd9kCdi/5cm5Ye97Bb/0jbJnPZofOyXblXYUBLsU=";
+    hash = "sha256-kMu8jvEgdFRPopoRxbXTxO9XL4mOQ/FnKjdxSnvn02o=";
   };
 
-  cargoHash = "sha256-lZYL5u1qkeqDucRwOY7rsVPAqJ3K5cwlqCaw7K7kY+4=";
+  cargoHash = "sha256-hoDyYSuumtpwEmYjXIddMNCUMxmRuUvXtjTqzLmhpT4=";
 
   cargoBuildFlags = [
     "-p"
