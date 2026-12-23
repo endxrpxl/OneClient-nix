@@ -1,7 +1,7 @@
 # OneClient-nix
 
 Nix flake for [OneClient](https://polyfrost.org/projects/oneclient), the Minecraft launcher from Polyfrost's
-[OneLauncher](https://github.com/Polyfrost/OneLauncher) monorepo. Built from source for x86_64-linux.
+[OneLauncher](https://github.com/Polyfrost/OneLauncher) monorepo. Repackages the official AppImage for x86_64-linux.
 
 This flake is unofficial and not affiliated with Polyfrost. Report problems with the package here, not upstream.
 I maintain it for my own machines. It may lag behind releases or stop being updated, and there is no support guarantee.
@@ -44,7 +44,7 @@ inputs.oneclient.packages.${pkgs.stdenv.hostPlatform.system}.default
   that OneClient writes to `~/.local/share/applications` keep this environment.
   Shortcuts point at a store path, so recreate them after an upgrade and garbage collection.
 - Sets `ONECLIENT_DISABLE_AUTOUPDATE=1`. The app still shows a toast when a new release exists.
-- Builds with an empty Sentry DSN, which turns off crash reporting.
+- Sets `ONECLIENT_SETTING_CRASH_REPORTING=false`, which turns off crash reporting regardless of the in-app setting.
 
 Pick different JDKs:
 
@@ -60,13 +60,4 @@ The `update` workflow runs nix-update weekly and opens a PR. By hand:
 nix run nixpkgs#nix-update -- --flake oneclient --version-regex 'oneclient-(.*)'
 ```
 
-nix-update bumps `src` and `cargoHash` only. Skia comes as a prebuilt tarball that
-`freya-skia-bindings` would otherwise download during the build. When a bump changes that crate,
-the build fails in its build script. To fix it:
-
-1. Run `nix build -L` and find the line `TRYING TO DOWNLOAD AND INSTALL SKIA BINARIES: <tag>/<key>`.
-2. Set `skiaTag` and `skiaKey` in `package.nix` to those values.
-3. Set the hash from `nix store prefetch-file https://github.com/marc2332/rust-skia/releases/download/<tag>/skia-binaries-<key>.tar.gz`.
-
-Upstream dropped GTK and libappindicator after 2.9.0. Once a release no longer has `gtk-sys` in its
-`Cargo.lock`, remove `gtk3` and `libayatana-appindicator` from `package.nix`.
+This bumps the version and the AppImage hash in `package.nix`; nothing is compiled.
