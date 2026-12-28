@@ -93,11 +93,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "oneclient";
-  version = "2.16.0";
+  version = "2.16.1";
 
   src = fetchurl {
     url = "https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-${finalAttrs.version}/OneClient_${finalAttrs.version}_linux_x86_64.AppImage";
-    hash = "sha256-+G41EWrZsgWBOxOxq5UBUtVnkL0OVxJmZXG3n1ogagc=";
+    hash = "sha256-meVI9fzJ/ITh78RBavXTOaxH3vMako2xorWMDU1KLJE=";
   };
 
   contents = appimageTools.extract { inherit (finalAttrs) pname version src; };
